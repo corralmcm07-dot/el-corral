@@ -1,6 +1,6 @@
 // Guarda las pantallas de la app para que abran aunque la señal sea mala.
 // Los datos de la finca nunca se guardan aquí: siempre se piden al servidor.
-const CACHE = 'corral-v8';
+const CACHE = 'corral-v11';
 const ARCHIVOS = ['./', './index.html', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
@@ -30,4 +30,21 @@ self.addEventListener('fetch', function (e) {
         return caches.match(e.request).then(function (r) { return r || caches.match('./index.html'); });
       })
   );
+});
+
+// Avisos al teléfono (Firebase). Llegan solo con título y texto: nunca dinero ni pagos.
+self.addEventListener('push', function (e) {
+  let d = {};
+  try { const j = e.data ? e.data.json() : {}; d = j.data || j.notification || j; } catch (x) { d = { title: 'El Corral MCM', body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'El Corral MCM', {
+    body: d.body || '', icon: './icon-192.png', badge: './icon-192.png', tag: d.url || 'corral', data: { url: d.url || '' }
+  }));
+});
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  const ir = String((e.notification.data && e.notification.data.url) || '').replace('#', '');
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (cs) {
+    if (cs.length) { cs[0].postMessage({ ir: ir }); return cs[0].focus(); }
+    return self.clients.openWindow('./');
+  }));
 });

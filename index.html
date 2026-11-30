@@ -223,7 +223,7 @@ const money=n=>'$'+Number(n||0).toFixed(2);
 const lc=s=>s.charAt(0).toLowerCase()+s.slice(1);
 const cap1=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
-const ICONS={home:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',tag:'M3 12l9-9h7a2 2 0 0 1 2 2v7l-9 9zM16 8h.01',cross:'M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z',drop:'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z',users:'M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5',check:'M4 4h16v16H4zM8 12l3 3 5-6',leaf:'M5 19C5 10 10 5 20 4c0 10-5 15-14 15zM5 19l8-8',wrench:'M15 4a5 5 0 0 0-4 7l-7 7 2 2 7-7a5 5 0 0 0 7-4l-3 3-3-1-1-3z',bell:'M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4',db:'M4 6c0-2 16-2 16 0v12c0 2-16 2-16 0zM4 12c0 2 16 2 16 0',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',map:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',truck:'M2 6h11v10H2zM13 9h4l4 4v3h-8zM6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',cart:'M3 4h3l2 11h11l2-8H7M10 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2z',doc:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7'};
+const ICONS={img:'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15 9h.01',home:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',tag:'M3 12l9-9h7a2 2 0 0 1 2 2v7l-9 9zM16 8h.01',cross:'M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z',drop:'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z',users:'M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5',check:'M4 4h16v16H4zM8 12l3 3 5-6',leaf:'M5 19C5 10 10 5 20 4c0 10-5 15-14 15zM5 19l8-8',wrench:'M15 4a5 5 0 0 0-4 7l-7 7 2 2 7-7a5 5 0 0 0 7-4l-3 3-3-1-1-3z',bell:'M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4',db:'M4 6c0-2 16-2 16 0v12c0 2-16 2-16 0zM4 12c0 2 16 2 16 0',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',map:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',truck:'M2 6h11v10H2zM13 9h4l4 4v3h-8zM6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',cart:'M3 4h3l2 11h11l2-8H7M10 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2z',doc:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7'};
 const ico=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
 const pill=(t,c)=>`<span class="pill ${c}">${esc(t)}</span>`;
 const LOGO='<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><g fill="#E9C46A"><rect x="4" y="6" width="4" height="20" rx="1"/><rect x="14" y="6" width="4" height="20" rx="1"/><rect x="24" y="6" width="4" height="20" rx="1"/><rect x="2" y="11" width="28" height="3" rx="1"/><rect x="2" y="19" width="28" height="3" rx="1"/></g></svg>';
@@ -232,6 +232,7 @@ const ALL=['admin','capataz','mandador','mozo'],OPS=['admin','capataz','mandador
 const MODS=[
  {id:'inicio',name:'Inicio',icon:'home',roles:TODOSR},
  {id:'ganado',name:'Ganado',icon:'tag',roles:VETR},
+ {id:'galeria',name:'Galería',icon:'img',roles:VETR},
  {id:'vet',name:'Veterinaria',icon:'cross',roles:VETR},
  {id:'ordeno',name:'Ordeño',icon:'drop',roles:ALL},
  {id:'personal',name:'Personal',icon:'users',roles:OPS},
@@ -294,7 +295,7 @@ async function upd(tabla,id,cambios){const r=await api('actualizar',{tabla,id,ca
 async function cargarTodo(){
   const tablas=isAdmin()?TABS_ADMIN:canOps()?TABS_OPS:isVet()?TABS_VET:S.user.rol==='mecanico'?TABS_MEC:TABS_MOZO;
   const [r,r2]=await Promise.all([api('cargar',{tablas:tablas.filter(t=>!TABS_FULL.includes(t)),desde:addDays(today(),-70)}),api('cargar',{tablas:tablas.filter(t=>TABS_FULL.includes(t))})]);
-  S.d=Object.assign({},r.datos,r2.datos);tablas.forEach(t=>{if(!S.d[t])S.d[t]=[]});S.loaded=Date.now();
+  S.d=Object.assign({},r.datos,r2.datos);tablas.forEach(t=>{if(!S.d[t])S.d[t]=[]});S.loaded=Date.now();if(window.pushSync)pushSync();
   if(S.user.rol==='mozo'){try{S.vacas=(await api('vacasOrdeno')).vacas||[]}catch(e){S.vacas=S.vacas||[]}}
 }
 function deviceName(){
@@ -423,8 +424,20 @@ function animalRows(){
   return l.sort((a,b)=>String(a.numero).localeCompare(String(b.numero),'es',{numeric:true})).map(a=>{
     const pend=T('Tratamientos').some(t=>!t.fechaAplicada&&['Vencido','Pendiente'].includes(tstatus(t))&&(t.alcance==='todo'||(t.alcance==='grupo'&&t.objetivo===a.grupoId)||(t.alcance==='animal'&&t.objetivo===a.id)));
     const o=ordInfo(a);
-    return `<button class="item click" data-act="animal" data-id="${esc(a.id)}">${avatar('Animales',a.id,String(a.numero).slice(0,3))}<div class="item-main"><div class="t">${esc(a.nombre)}${pend?pill('Tratamiento por aplicar','warn'):''}${o&&o.cls!=='ok'?pill(o.short,o.cls):''}${(()=>{const r=reproEstado(a),c=cambioGrupo(a);return (r&&['prenez','servida','celo'].includes(r.k)?pill(r.txt,r.cls):'')+(c&&c.dias<=15?pill(c.dias<=0?'Cambio de grupo':'Cambio en '+c.dias+' d','warn'):'')})()}</div><div class="sub">#${esc(a.numero)} · ${esc(a.tipo)} · ${esc(gname(a.grupoId))}${a.nacimiento?' · '+esc(edadTxt(a)):''}</div></div></button>`;
+    return `<button class="item click" data-act="animal" data-id="${esc(a.id)}">${avatar('Animales',a.id,String(a.numero).slice(0,3))}<div class="item-main"><div class="t">${esc(a.nombre)}${a.toroPrincipal?pill('Toro principal','gold'):''}${pend?pill('Tratamiento por aplicar','warn'):''}${o&&o.cls!=='ok'?pill(o.short,o.cls):''}${(()=>{const r=reproEstado(a),c=cambioGrupo(a);return (r&&['prenez','servida','celo'].includes(r.k)?pill(r.txt,r.cls):'')+(c&&c.dias<=15?pill(c.dias<=0?'Cambio de grupo':'Cambio en '+c.dias+' d','warn'):'')})()}</div><div class="sub">#${esc(a.numero)} · ${esc(a.tipo)} · ${esc(gname(a.grupoId))}${a.nacimiento?' · '+esc(edadTxt(a)):''}</div></div></button>`;
   }).join('');
+}
+const esToro=a=>(a.sexo==='M'&&a.tipo!=='Ternero')||/toro/i.test(a.tipo||'');
+function regueroCard(a){
+  if(!esToro(a))return '';
+  const fch=x=>String(x.nacimiento||x.fechaIngreso||'');
+  const hijos=T('Animales').filter(x=>x.padreId===a.id).sort((x,y)=>fch(y).localeCompare(fch(x)));
+  const nm=String(a.nombre||'').trim().toLowerCase(),nu=String(a.numero||'').trim().toLowerCase();
+  const serv=T('Reproduccion').filter(r=>r.toro&&(r.tipo==='prenez'||(r.tipo==='celo'&&r.servida))&&(t=>t===nu||t==='#'+nu||(nm.length>1&&t.includes(nm)))(String(r.toro).trim().toLowerCase())).sort((x,y)=>String(y.fecha).localeCompare(String(x.fecha)));
+  return `<div class="lbl" style="margin:14px 0 6px">Reguero del toro</div><div class="card" style="padding:10px 12px"><div class="sub"><b>${hijos.length}</b> cría${hijos.length===1?'':'s'} registrada${hijos.length===1?'':'s'} · <b>${serv.length}</b> servicio${serv.length===1?'':'s'} anotado${serv.length===1?'':'s'}</div>
+  ${hijos.length?`<div class="list" style="margin-top:8px">${hijos.map(h=>`<button class="item click" data-act="animal" data-id="${esc(h.id)}"><div class="item-main"><div class="t" style="font-weight:600">${esc(h.nombre)} · #${esc(h.numero)}</div><div class="sub">${esc(h.tipo)}${h.sexo?' · '+(h.sexo==='H'?'Hembra':'Macho'):''}${h.nacimiento?' · nació '+fdatey(h.nacimiento):''}${h.madreId?' · madre: '+esc(animalName(h.madreId)):h.madreTexto?' · madre: '+esc(h.madreTexto):''}${h.activo===false?' · de baja':''}</div></div></button>`).join('')}</div>`:'<div class="muted" style="margin-top:6px">Todavía no hay crías con este toro como padre.</div>'}
+  ${serv.length?`<div class="sub" style="margin-top:8px"><b>Servicios:</b> ${serv.slice(0,12).map(r=>esc(animalName(r.animalId))+' ('+fdate(r.fecha)+')').join(', ')}${serv.length>12?'…':''}</div>`:''}
+  <div class="muted" style="font-size:13px;margin-top:6px">Las crías salen de «Padre» en el perfil de cada animal; los servicios, del nombre o número del toro en celo y preñez.</div></div>`;
 }
 function animalSheet(id){
   const a=T('Animales').find(x=>x.id===id);if(!a){closeSheet();return}
@@ -434,12 +447,13 @@ function animalSheet(id){
   const ord=!vt&&!baja&&a.tipo==='Vaca'?`<div class="lbl" style="margin:14px 0 6px">Ordeño</div><div class="card" style="padding:10px 12px"><div class="sub">${a.ordenoDesde?'Ordeña desde el '+fdatey(a.ordenoDesde):'Sin fecha de inicio'} · ${a.ordenoHasta?'reposo el '+fdatey(a.ordenoHasta):'sin fecha de reposo'}</div>${o?`<div style="margin-top:6px">${pill(o.txt,o.cls)}</div>`:''}<button class="btn sm alt" style="margin-top:8px" data-act="ordEdit" data-id="${esc(a.id)}">Cambiar fechas</button></div>`:'';
   openSheet(sheetTop(`${esc(a.nombre)} · #${esc(a.numero)}`)+`
   ${baja?`<div class="errbox">De baja el ${fdatey(a.bajaFecha)} · ${esc(a.bajaMotivo||'sin motivo')}${a.bajaNota?'. '+esc(a.bajaNota):''}${!vt?`<div style="margin-top:8px"><button class="btn sm alt" data-act="reactivar" data-id="${esc(a.id)}">Reactivar</button></div>`:''}</div>`:''}
-  <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">${avatar('Animales',a.id,String(a.numero).slice(0,3),'big')}<div>${pill(baja?'De baja':'Activo',baja?'bad':'ok')}<div>${perfilBtn('Animales',a.id)}</div></div></div>
+  <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">${avatar('Animales',a.id,String(a.numero).slice(0,3),'big')}<div>${pill(baja?'De baja':'Activo',baja?'bad':'ok')}${a.toroPrincipal?' '+pill('Toro principal','gold'):''}<div>${perfilBtn('Animales',a.id)}</div>${esToro(a)&&!baja&&!vt?`<button class="btn sm alt" style="margin-top:6px" data-act="toroPrincipal" data-id="${esc(a.id)}">${a.toroPrincipal?'Quitar como toro principal':'Marcar como toro principal'}</button>`:''}</div></div>
   <dl class="kv"><dt>Tipo</dt><dd>${esc(a.tipo)}${a.sexo?' · '+(a.sexo==='H'?'Hembra':'Macho'):''}</dd><dt>Grupo</dt><dd>${esc(gname(a.grupoId))}</dd><dt>Ingreso o nacimiento</dt><dd>${fdatey(a.fechaIngreso)}</dd><dt>En este grupo desde</dt><dd>${fdatey(a.grupoDesde)}</dd><dt>Edad</dt><dd>${esc(edadTxt(a))}</dd>${a.nacimiento?`<dt>Nacimiento${a.nacEstimado?' (aprox.)':''}</dt><dd>${fdatey(a.nacimiento)}</dd>`:''}${(()=>{const c=cambioGrupo(a);return c?`<dt>${c.revisar?'Revisar desarrollo':'Cambio de grupo'}</dt><dd>${c.dias<=0?'Ya toca':'En '+c.dias+' días'} → ${esc(c.a.nombre)} (${fdate(c.due)})</dd>`:''})()}${specRow('Raza',a.raza)}${specRow('Color',a.color)}${specRow('Peso',a.peso!==''&&a.peso!=null?a.peso+' kg':'')}${specRow('Fierro',a.fierro)}${crias.length?`<dt>Crías (${crias.length})</dt><dd style="display:flex;flex-wrap:wrap;gap:6px">${crias.map(c=>`<button class="btn sm alt" data-act="animal" data-id="${esc(c.id)}">${esc(c.nombre)} #${esc(c.numero)}</button>`).join('')}</dd>`:''}</dl>
   <div class="lbl" style="margin:14px 0 4px">Antecedentes</div>${genHtml(a)}
   ${a.observaciones?`<div class="note" style="margin-top:10px;background:var(--surface-2);border-radius:6px;padding:8px">${esc(a.observaciones)}</div>`:''}
   ${a.especificaciones?`<div class="note" style="margin-top:10px;background:var(--surface-2);border-radius:6px;padding:8px"><b>Especificaciones:</b> ${esc(a.especificaciones)}</div>`:''}
   ${ord}
+  ${regueroCard(a)}
   ${baja?'':reproCard(a)}
   <div class="toolbar" style="margin-top:12px">${vt?'':`<button class="btn sm alt" data-act="editAnimal" data-id="${esc(a.id)}">Editar datos</button>`}${canOps()?`<button class="btn sm" data-act="ficha" data-id="${esc(a.id)}">Generar ficha</button>`:''}</div>
   <div class="lbl" style="margin:14px 0 6px">Historial</div>
@@ -461,7 +475,7 @@ function fotosHtml(a){
 }
 async function getFoto(id){
   if(S.fc[id])return S.fc[id];
-  const r=await api('fotoVer',{id});S.fc[id]=r.datos;return r.datos;
+  const r=await api('fotoVer',{id});const ks=Object.keys(S.fc);if(ks.length>60)ks.slice(0,ks.length-40).forEach(k=>{delete S.fc[k]});S.fc[id]=r.datos;return r.datos;
 }
 function cargarMiniaturas(){lazyFotos()}
 function reducirFoto(file){
@@ -641,11 +655,63 @@ V.equipos=()=>`<div class="pagehead"><div><h1>Equipos e instalaciones</h1><p>Est
   <div style="display:flex;flex-direction:column;gap:4px">${e.estado==='Con falla'?(e.tareaId&&T('Tareas').some(t=>t.id===e.tareaId)?pill('Tarea creada','ok'):`<button class="btn sm" data-act="eqTask" data-id="${esc(e.id)}">Convertir en tarea</button>`):''}<button class="btn sm alt" data-act="editEquipo" data-id="${esc(e.id)}">Editar</button></div></div>`).join('')||'<div class="item muted">No hay equipos registrados.</div>'}</div>`;
 
 /* Alertas */
+/* ── Avisos al teléfono (Firebase) ── */
+const PUSH={
+  conf(){return window.CORRAL_FB&&window.CORRAL_FB.apiKey&&window.CORRAL_FB.vapidKey?window.CORRAL_FB:null},
+  soporta(){return 'serviceWorker' in navigator&&'Notification' in window&&'PushManager' in window},
+  on(){try{return localStorage.getItem('corral-push')==='1'&&typeof Notification!=='undefined'&&Notification.permission==='granted'}catch(e){return false}},
+  carga(src){return new Promise((ok,no)=>{if(document.querySelector('script[src="'+src+'"]'))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('red'));document.head.appendChild(s)})},
+  async token(){
+    const c=PUSH.conf();
+    await PUSH.carga('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+    await PUSH.carga('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js');
+    if(!firebase.apps.length)firebase.initializeApp({apiKey:c.apiKey,authDomain:c.authDomain,projectId:c.projectId,storageBucket:c.storageBucket,messagingSenderId:c.messagingSenderId,appId:c.appId});
+    const reg=await navigator.serviceWorker.ready;
+    return firebase.messaging().getToken({vapidKey:c.vapidKey,serviceWorkerRegistration:reg});
+  }
+};
+const APP_V='3.4';
+function pushCard(){
+  let h;
+  if(!PUSH.soporta())h='Este teléfono o navegador no permite avisos. Abra la app desde Chrome (o instálela en la pantalla de inicio) para activarlos.';
+  else if(!PUSH.conf())h='Los avisos al teléfono todavía no se han configurado en la app. Por ahora las alertas se ven dentro de la app.';
+  else if(typeof Notification!=='undefined'&&Notification.permission==='denied')h='Los avisos están bloqueados en este teléfono. Para activarlos, permita las notificaciones de esta app en los ajustes del navegador.';
+  else if(PUSH.on())return `<div class="card" style="margin-top:12px"><div class="t">Avisos en este teléfono ${pill('Activados','ok')}</div><p class="muted" style="font-size:14px">Recibirá avisos aunque la app esté cerrada. Nunca incluyen dinero ni pagos.</p><div class="toolbar"><button class="btn sm" data-act="pushProbar">Enviar aviso de prueba</button><button class="btn sm alt" data-act="pushQuitar">Desactivar</button></div></div>`;
+  else return `<div class="card" style="margin-top:12px"><div class="t">Avisos en este teléfono</div><p class="muted" style="font-size:14px">Active los avisos para enterarse de partos, pedidos y tareas aunque la app esté cerrada.</p><div class="toolbar"><button class="btn" data-act="pushActivar">Activar avisos</button></div><p class="muted" style="font-size:12px">Versión ${APP_V}</p></div>`;
+  return `<p class="muted" style="font-size:14px;margin-top:12px">${h}</p><p class="muted" style="font-size:12px">Versión ${APP_V}</p>`;
+}
+window.pushSync=async()=>{
+  try{if(!PUSH.conf()||!PUSH.soporta()||!PUSH.on())return;const t=await PUSH.token();if(t&&store.get('pushTok')!==t){await api('pushRegistrar',{token:t,plataforma:navigator.userAgent.slice(0,60)});store.set('pushTok',t)}}catch(e){}
+};
+S.gg='todos';S.gq='';S.gsolo=true;S.gn=24;
+function galGrid(){
+  const fm={};T('Fotos').filter(f=>f.modulo==='Animales').forEach(f=>{(fm[f.refId]=fm[f.refId]||[]).push(f)});
+  const q=(S.gq||'').trim().toLowerCase();
+  let l=animals().map(a=>({a,fs:fm[a.id]||[]})).filter(x=>(S.gg==='todos'||x.a.grupoId===S.gg)&&(!S.gsolo||x.fs.length)&&(!q||String(x.a.nombre).toLowerCase().includes(q)||String(x.a.numero).toLowerCase().includes(q)));
+  l.sort((x,y)=>(y.fs.length>0)-(x.fs.length>0)||String(x.a.nombre).localeCompare(String(y.a.nombre),'es',{numeric:true}));
+  const tot=l.length,sh=l.slice(0,S.gn);
+  return `<div class="fotos" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">${sh.map(({a,fs})=>{const p=fs.find(f=>f.perfil)||fs.slice().sort((x,y)=>String(y.fecha).localeCompare(String(x.fecha)))[0];
+    return `<button class="foto" type="button" data-act="galAnimal" data-id="${esc(a.id)}" aria-label="Galería de ${esc(a.nombre)}">${p?`<div style="aspect-ratio:1;overflow:hidden">${fimg(p.id).replace('<img ','<img style="width:100%;height:100%;object-fit:cover;display:block" ')}</div>`:`<div style="aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;background:var(--surface-2)">${esc(String(a.numero).slice(0,3))}</div>`}<span><b>${esc(a.nombre)}</b> · #${esc(a.numero)}${a.toroPrincipal?' ★':''}<br>${fs.length} foto${fs.length===1?'':'s'}</span></button>`}).join('')||'<div class="item muted" style="grid-column:1/-1">No hay animales con ese filtro.</div>'}</div>
+  ${tot>sh.length?`<button class="btn sm alt" style="margin-top:10px" data-act="galMasA">Ver más animales (${tot-sh.length})</button>`:''}`;
+}
+V.galeria=()=>{
+  const chips=[['todos','Todos'],...T('Grupos').filter(g=>g.activo!==false).map(g=>[g.id,g.nombre])];
+  return `<div class="pagehead"><div><h1>Galería</h1><p>Fotos del ganado con su nombre. Toque un animal para ver todas sus fotos.</p></div></div>
+  <div class="chips">${chips.map(c=>`<button class="${S.gg===c[0]?'on':''}" data-act="galGrupo" data-k="${esc(c[0])}">${esc(c[1])}</button>`).join('')}<button class="${S.gsolo?'on':''}" data-act="galSolo">Solo con fotos</button></div>
+  <div class="toolbar"><input class="input grow" id="gq" type="search" placeholder="Buscar por nombre o número" value="${esc(S.gq)}" aria-label="Buscar animal"></div>
+  <div id="ggrid">${galGrid()}</div>`;
+};
+function galSheet(id){
+  const a=T('Animales').find(x=>x.id===id);if(!a)return;
+  openSheet(sheetTop(esc(a.nombre)+' · #'+esc(a.numero))+galeriaHtml('Animales',id)+`<div class="toolbar" style="margin-top:12px"><button class="btn sm alt" data-act="animal" data-id="${esc(id)}">Ver perfil del animal</button></div>`,()=>galSheet(id));
+}
+const galRedraw=()=>{const g=$('#ggrid');if(g){g.innerHTML=galGrid();lazyFotos()}};
+document.addEventListener('input',e=>{if(e.target.id==='gq'){S.gq=e.target.value;S.gn=24;galRedraw()}});
 V.alertas=()=>{
   const al=alertsFor();
   return `<div class="pagehead"><div><h1>Alertas</h1><p>${S.user.rol==='admin'?'Todo el panorama de la finca.':S.user.rol==='mozo'?'Avisos de sus labores.':S.user.rol==='veterinario'?'Tratamientos por aplicar y vencidos.':'Avisos operativos.'}</p></div></div>
   <div class="list">${al.map(a=>`<button class="item click stripe ${a.level==='bad'?'bad':'warn'}" data-act="go" data-v="${a.mod}"><div class="item-main">${esc(a.text)}<div class="sub">${esc((MODS.find(m=>m.id===a.mod)||{}).name||'')}</div></div></button>`).join('')||'<div class="item muted">No hay alertas.</div>'}</div>
-  <p class="muted" style="font-size:14px;margin-top:12px">Los avisos al teléfono llegarán en la siguiente etapa. Por ahora las alertas se ven dentro de la app.</p>`;
+  ${pushCard()}`;
 };
 
 /* Usuarios */
@@ -656,9 +722,9 @@ V.usuarios=()=>{
   ${!us?'<div class="card muted">Cargando usuarios…</div>':`<div class="list">${us.map(u=>{
     const bloq=u.bloqueadoHasta&&u.bloqueadoHasta>nowStr();
     return `<div class="item" style="align-items:flex-start"><div class="item-main"><div class="t">${esc(u.nombre)} ${pill(ROL[u.rol]||u.rol,u.rol==='admin'?'gold':'n')}${u.principal?pill('Cuenta principal','gold'):''}${u.activo?'':pill('Desactivada','bad')}${bloq?pill('Bloqueada','bad'):''}${u.debeCambiar?pill('Clave temporal','warn'):''}</div>
-    <div class="sub">Usuario: <b>${esc(u.usuario)}</b></div>
+    <div class="sub">Usuario: <b>${esc(u.usuario)}</b>${u.avisos?' · '+pill('Avisos activos','ok'):''}</div>
     <div class="sub">${u.dispositivo?'Sesión abierta en: '+esc(u.dispositivo)+' · '+esc(ftime(u.sesionDesde)):'Sin sesión abierta'+(u.ultimoAcceso?' · último acceso '+esc(ftime(u.ultimoAcceso)):'')}</div></div>
-    <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">${u.dispositivo?`<button class="btn sm alt" data-act="logoutUser" data-id="${esc(u.id)}">Cerrar sesión</button>`:''}${u.activo?`<button class="btn sm alt" data-act="resetPwd" data-id="${esc(u.id)}">${S.confirm==='reset:'+u.id?'Confirmar restablecer':'Restablecer clave'}</button>`:''}${u.principal||u.id===S.user.id?'':`<button class="btn sm ${u.activo?'alt':''}" data-act="toggleUser" data-id="${esc(u.id)}">${u.activo?(S.confirm==='off:'+u.id?'Confirmar desactivar':'Desactivar'):'Activar'}</button>`}</div></div>`}).join('')}</div>`}
+    <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">${u.dispositivo?`<button class="btn sm alt" data-act="logoutUser" data-id="${esc(u.id)}">Cerrar sesión</button>`:''}${u.activo?`<button class="btn sm alt" data-act="resetPwd" data-id="${esc(u.id)}">${S.confirm==='reset:'+u.id?'Confirmar restablecer':'Restablecer clave'}</button>`:''}${u.principal||u.id===S.user.id||!u.activo?'':`<button class="btn sm alt" data-act="cambiarRol" data-id="${esc(u.id)}">Cambiar rol</button>`}${u.principal||u.id===S.user.id?'':`<button class="btn sm ${u.activo?'alt':''}" data-act="toggleUser" data-id="${esc(u.id)}">${u.activo?(S.confirm==='off:'+u.id?'Confirmar desactivar':'Desactivar'):'Activar'}</button>`}</div></div>`}).join('')}</div>`}
   <p class="muted" style="font-size:14px;margin:0">Al desactivar una cuenta se conserva todo su historial. La cuenta principal no se puede desactivar.</p></div>`;
 };
 
@@ -725,7 +791,7 @@ function applySun(on){
   store.set('corral-sol',on?'1':'0');
 }
 function go(v){
-  S.view=v;S.confirm=null;render();window.scrollTo(0,0);
+  S.view=v;try{store.set('corral-vista',v)}catch(e){}S.confirm=null;render();window.scrollTo(0,0);
   if(v==='usuarios')loadUsuarios();
   if(v==='respaldos')loadRespaldos();
   if(v==='personal'&&isAdmin()&&S.pTab==='pago')loadResumen();
@@ -877,6 +943,7 @@ const FORMS={
     const t=await add('Tareas',{titulo:'Reparar: '+e.nombre,categoria:'Equipos',fecha:today(),limite:d.limite||'',personalId:d.personalId||'',prioridad:d.prioridad,estado:d.personalId?'asignado':'pendiente',notas:e.nota||''});
     await upd('Equipos',e.id,{tareaId:t.id});closeSheet();render();toast('Tarea de reparación creada');
   },
+  async userRol(d,f){const u=S.usuarios.find(x=>x.id===f.dataset.id);await api('usuarioRol',{id:u.id,rol:d.rol});await loadUsuarios();closeSheet();render();toast(u.nombre+' ahora es '+ROL[d.rol])},
   async newUser(d,f){
     const r=await api('usuarioCrear',{nombre:d.nombre,usuario:d.usuario,rol:d.rol,registrarJornadas:!!new FormData(f).get('jornadas')});
     closeSheet();await loadUsuarios();await cargarTodo();render();showCred('Usuario creado',d.nombre,r.usuario,r.claveTemporal);
@@ -888,6 +955,27 @@ const FORMS={
 const ACTS={
   close:()=>closeSheet(),
   go:el=>go(el.dataset.v),
+  galAnimal:el=>galSheet(el.dataset.id),
+  toroPrincipal:el=>act(async()=>{const a=T('Animales').find(x=>x.id===el.dataset.id);if(!a)return;const poner=!a.toroPrincipal;
+    if(poner)for(const o of T('Animales').filter(x=>x.toroPrincipal&&x.id!==a.id))await upd('Animales',o.id,{toroPrincipal:false});
+    await upd('Animales',a.id,{toroPrincipal:poner});await hist(a.id,poner?'Marcado como toro principal del ganado':'Ya no es el toro principal');render();animalSheet(a.id);toast(poner?a.nombre+' es ahora el toro principal':'Se quitó la marca de toro principal')}),
+  galGrupo:el=>{S.gg=el.dataset.k;S.gn=24;render()},
+  galSolo:()=>{S.gsolo=!S.gsolo;S.gn=24;render()},
+  galMasA:()=>{S.gn+=24;galRedraw()},
+  pushActivar:async()=>{
+    try{
+      const p=await Notification.requestPermission();
+      if(p!=='granted'){toast('No se dieron permisos para los avisos.');render();return}
+      toast('Activando avisos…');
+      const t=await PUSH.token();
+      if(!t)throw new Error('sin token');
+      await api('pushRegistrar',{token:t,plataforma:navigator.userAgent.slice(0,60)});
+      store.set('pushTok',t);localStorage.setItem('corral-push','1');
+      toast('Avisos activados en este teléfono');render();
+    }catch(e){toast('No se pudieron activar los avisos. Revise la señal e intente de nuevo.');render()}
+  },
+  pushProbar:async()=>{try{await api('pushProbar');toast('Aviso enviado. Debe llegar en unos segundos.')}catch(e){toast(e.message||'No se pudo enviar.')}},
+  pushQuitar:async()=>{try{await api('pushQuitar')}catch(e){}try{localStorage.removeItem('corral-push');store.del('pushTok')}catch(e){}toast('Avisos desactivados');render()},
   sun:()=>{applySun(!S.sun);render();toast(S.sun?'Modo sol: colores de alto contraste':'Colores según el teléfono')},
   refresh:()=>refresh(),
   logout:()=>salir(),
@@ -1011,6 +1099,10 @@ const ACTS={
     <div class="field"><label for="f-user">Usuario para entrar</label><input id="f-user" name="usuario" required minlength="3" maxlength="30" pattern="[a-z0-9._\\-]{3,30}" autocapitalize="none" autocomplete="off"><small>De 3 a 30 caracteres: letras minúsculas, números, punto, guion o guion bajo.</small></div>
     <div class="field"><label for="f-role">Rol</label><select id="f-role" name="rol">${opts([['mozo','Mozo'],['capataz','Capataz'],['mandador','Mandador'],['admin','Administrador'],['veterinario','Veterinario'],['mecanico','Mecánico']])}</select><small>Se crea con una clave temporal que debe cambiar al primer ingreso. Los mozos aparecen en la lista de personal automáticamente.</small></div>
     <div class="checks" style="margin-bottom:12px"><label for="f-jor"><input id="f-jor" type="checkbox" name="jornadas">También registra jornadas de trabajo (no aplica a mozos)</label></div>`,'', 'Crear usuario')),
+  cambiarRol:el=>{const u=S.usuarios.find(x=>x.id===el.dataset.id);
+    openSheet(formWrap('Cambiar rol de '+esc(u.nombre),'userRol',`<p style="margin:0 0 10px">Rol actual: <b>${esc(ROL[u.rol]||u.rol)}</b></p>
+    <div class="field"><label for="f-nrol">Nuevo rol</label><select id="f-nrol" name="rol">${opts(['mozo','capataz','mandador','admin','veterinario','mecanico'].filter(r=>r!==u.rol).map(r=>[r,ROL[r]]))}</select></div>
+    <div class="hint">El cambio es inmediato: se cierra su sesión y entra con el nuevo rol (la clave sigue igual). Su historial no cambia. Un Administrador ve todo, incluido el dinero.</div>`,u.id,'Cambiar rol'))},
   logoutUser:el=>act(async()=>{await api('sesionCerrar',{id:el.dataset.id});await loadUsuarios();toast('Sesión cerrada')}),
   resetPwd:el=>{
     const k='reset:'+el.dataset.id;
@@ -1566,7 +1658,7 @@ function camClose(){if(CAM){try{CAM.stream&&CAM.stream.getTracks().forEach(t=>t.
 async function camStart(){
   const c=CAM;if(!c)return;try{if(c.stream)c.stream.getTracks().forEach(t=>t.stop())}catch(e){}
   try{c.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:c.face},width:{ideal:1280},height:{ideal:960}},audio:false});c.v.srcObject=c.stream;await c.v.play().catch(()=>{});c.el.querySelector('[data-cmsg]').textContent=''}
-  catch(e){c.el.querySelector('[data-cmsg]').innerHTML='No se pudo abrir la cámara. Permita el uso de la cámara en el navegador o <button class="btn sm" type="button" data-act="camNativa">use la cámara del teléfono</button>'}
+  catch(e){const n=e&&e.name,why=n==='NotAllowedError'||n==='SecurityError'?'La cámara está bloqueada para esta app. Permítala en los ajustes del navegador (candado o ajustes del sitio).':n==='NotFoundError'?'Este teléfono no encontró una cámara.':n==='NotReadableError'||n==='AbortError'?'La cámara está en uso por otra aplicación. Ciérrela e intente de nuevo.':'No se pudo abrir la cámara.';c.el.querySelector('[data-cmsg]').innerHTML=esc(why)+' <button class="btn sm" type="button" data-act="camNativa">Usar la cámara del teléfono</button>'}
 }
 function camOpen(w){
   if(!w)return;
@@ -1891,7 +1983,7 @@ Object.assign(ACTS,{
     openSheet(formWrap('Reproducción de '+esc(a.nombre),'repro',`<div class="field"><label for="f-rt2">Qué se registra</label><select id="f-rt2" name="tipo">${opts([['celo','Celo'],['prenez','Preñez confirmada'],['parto','Parto'],['aborto','Aborto']])}</select></div>
     <div class="field"><label for="f-rf">Fecha</label><input id="f-rf" name="fecha" type="date" value="${today()}" max="${today()}" required></div>
     <div class="rp rp-celo"><div class="checks" style="margin-bottom:12px"><label for="f-rs"><input id="f-rs" type="checkbox" name="servida">Se le dio servicio (monta o inseminación)</label></div></div>
-    <div class="rp rp-celo rp-prenez"><div class="field"><label for="f-rto">Toro o semen</label><input id="f-rto" name="toro" maxlength="80" list="dl-toros"><datalist id="dl-toros">${T('Animales').filter(x=>x.tipo==='Toro'||x.tipo==='Novillo').map(x=>`<option value="${esc(x.nombre)}">`).join('')}</datalist></div></div>
+    <div class="rp rp-celo rp-prenez"><div class="field"><label for="f-rto">Toro o semen</label><input id="f-rto" name="toro" maxlength="80" list="dl-toros" value="${esc((T('Animales').find(x=>x.toroPrincipal&&x.activo!==false)||{}).nombre||'')}"><datalist id="dl-toros">${T('Animales').filter(x=>x.tipo==='Toro'||x.tipo==='Novillo').map(x=>`<option value="${esc(x.nombre)}">`).join('')}</datalist></div></div>
     <div class="rp rp-prenez"><div class="field"><label for="f-rb">Fecha del servicio</label><input id="f-rb" name="base" type="date" max="${today()}"><small>Si no se sabe, se usa la fecha de hoy. El parto se calcula desde el servicio.</small></div></div>
     <div class="rp rp-parto"><div class="field"><label for="f-rc">Cría</label><select id="f-rc" name="criaId"><option value="">Aún no registrada</option>${opts(sinVin.map(c=>[c.id,c.nombre+' #'+c.numero]))}</select></div>
     <div class="checks" style="margin-bottom:12px"><label for="f-rnc"><input id="f-rnc" type="checkbox" name="nuevaCria">Registrar la cría ahora (queda en Recién nacidos, con número automático)</label></div>
@@ -1927,12 +2019,14 @@ try{if(history.state&&history.state.corral)history.replaceState(null,'')}catch(e
 /* ───────── Arranque ───────── */
 (async function init(){
   applySun(store.get('corral-sol')!=='0');
-  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/nosw/.test(location.search)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/nosw/.test(location.search)){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{const v=e.data&&e.data.ir;if(v&&S.user&&typeof go==='function')go(v)})}
   if(!S.token||!API){render();return}
+  try{$('#root').innerHTML=`<div class="login-band">${LOGO.replace('width="30" height="30"','width="56" height="56"')}<b>El Corral MCM</b><span>Cargando…</span></div>`}catch(e){}
   try{
     const r=await api('yo');
     S.user=r.usuario;
     if(!S.user.debeCambiar)await cargarTodo();
+    const sv=store.get('corral-vista');if(sv&&V[sv]&&!['usuarios','respaldos'].includes(sv))S.view=sv;
     render();
   }catch(e){
     if(!S.user){S.msg=e&&e.codigo==='RED'?e.mensaje:(S.msg||'');render()}
