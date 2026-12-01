@@ -681,7 +681,7 @@ function pushCard(){
   return `<p class="muted" style="font-size:14px;margin-top:12px">${h}</p><p class="muted" style="font-size:12px">Versión ${APP_V}</p>`;
 }
 window.pushSync=async()=>{
-  try{if(!PUSH.conf()||!PUSH.soporta()||!PUSH.on())return;const t=await PUSH.token();if(t&&store.get('pushTok')!==t){await api('pushRegistrar',{token:t,plataforma:navigator.userAgent.slice(0,60)});store.set('pushTok',t)}}catch(e){}
+  try{if(!PUSH.conf()||!PUSH.soporta()||!PUSH.on())return;const t=await PUSH.token();if(t&&store.get('pushTok')!==t){await api('pushRegistrar',{fcm:t,plataforma:navigator.userAgent.slice(0,60)});store.set('pushTok',t)}}catch(e){}
 };
 S.gg='todos';S.gq='';S.gsolo=true;S.gn=24;
 function galGrid(){
@@ -969,7 +969,7 @@ const ACTS={
       toast('Activando avisos…');
       const t=await PUSH.token();
       if(!t)throw new Error('sin token');
-      await api('pushRegistrar',{token:t,plataforma:navigator.userAgent.slice(0,60)});
+      await api('pushRegistrar',{fcm:t,plataforma:navigator.userAgent.slice(0,60)});
       store.set('pushTok',t);localStorage.setItem('corral-push','1');
       toast('Avisos activados en este teléfono');render();
     }catch(e){toast('No se pudieron activar los avisos. Revise la señal e intente de nuevo.');render()}
